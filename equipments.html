@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equipment | Chennai Skin Foundation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <style>
+        :root{--pink:#e91e63;--pink-dark:#c2185b;--navy:#111432;--ink:#626570;--line:#e7e4e6;--paper:#faf9f7}
+        *{box-sizing:border-box;margin:0;padding:0}
+        html{scroll-behavior:smooth}
+        body,button,input,textarea,select{font-family:'Poppins',sans-serif}
+        body{color:var(--navy);background:var(--paper)}
+        .topbar{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:clamp(1.2rem,3vw,3rem);padding:1rem clamp(1.25rem,4vw,4rem);background:#fff;border-bottom:4px solid var(--pink);box-shadow:0 2px 14px rgba(0,0,0,.08)}
+        .page-title{font-size:clamp(1.2rem,2vw,1.8rem);font-weight:700}
+        .home-link{color:var(--navy);text-decoration:none;font-weight:600;transition:.25s}
+        .home-link:hover{color:var(--pink)}
+        .book-btn{padding:.9rem 1.7rem;border-radius:9px;background:linear-gradient(135deg,var(--pink),var(--pink-dark));color:#fff;text-decoration:none;font-weight:600;white-space:nowrap;box-shadow:0 5px 18px rgba(233,30,99,.22);transition:.25s}
+        .book-btn:hover{transform:translateY(-3px);box-shadow:0 11px 24px rgba(233,30,99,.3)}
+        main{max-width:1450px;margin:auto;padding:clamp(3.5rem,7vw,7rem) clamp(1.25rem,5vw,5rem)}
+        .intro{max-width:980px;margin-bottom:clamp(3rem,6vw,5.5rem)}
+        .eyebrow,.equipment-index{color:var(--pink);font-size:.86rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+        .intro h1{margin:.8rem 0 1rem;font-size:clamp(2.6rem,5.5vw,5.2rem);line-height:1.05;letter-spacing:-.04em}
+        .intro p{max-width:820px;color:var(--ink);font-size:clamp(1rem,1.5vw,1.2rem);line-height:1.75}
+        .equipment-list{display:grid;gap:clamp(3rem,7vw,7rem)}
+        .equipment{display:grid;grid-template-columns:minmax(320px,.9fr) minmax(350px,1.1fr);gap:clamp(2.5rem,7vw,7rem);align-items:center;padding-bottom:clamp(3rem,6vw,6rem);border-bottom:1px solid var(--line)}
+        .equipment:nth-child(even) .equipment-media{order:2}
+        .equipment-media{width:min(100%,500px);aspect-ratio:406/720;justify-self:center;overflow:hidden;border-radius:24px;background:#111432;box-shadow:0 22px 55px rgba(17,20,50,.13)}
+        .equipment-media video{display:block;width:100%;height:100%;object-fit:contain;object-position:center;background:#111432}
+        .equipment-copy h2{margin:.8rem 0 1.1rem;font-size:clamp(2rem,3.5vw,3.6rem);line-height:1.12;letter-spacing:-.03em}
+        .equipment-copy p{color:var(--ink);font-size:1.03rem;line-height:1.85}
+        .equipment-copy ul{margin:1.4rem 0 0 1.2rem;color:var(--ink);line-height:1.9}
+        .equipment-copy li::marker{color:var(--pink)}
+        .capabilities{margin-top:clamp(5rem,9vw,9rem);padding-top:clamp(3rem,6vw,6rem);border-top:1px solid var(--line)}
+        .capability-head{max-width:900px;margin-bottom:2.5rem}.capability-head h2{margin:.7rem 0 1rem;font-size:clamp(2.2rem,4.5vw,4.5rem);line-height:1.08;letter-spacing:-.04em}.capability-head p{color:var(--ink);line-height:1.8}
+        .capability-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;border:1px solid var(--line);background:var(--line)}
+        .capability-card{position:relative;min-height:280px;padding:clamp(1.7rem,3vw,2.7rem);background:#fff;overflow:hidden}.capability-card::after{content:attr(data-number);position:absolute;right:1.2rem;bottom:-1.3rem;color:#e91e630d;font-size:8rem;font-weight:700;line-height:1}.capability-card h3{position:relative;z-index:1;margin:.7rem 0 1rem;font-size:clamp(1.35rem,2.3vw,2rem)}.capability-card p{position:relative;z-index:1;color:var(--ink);line-height:1.75}.capability-card ul{position:relative;z-index:1;margin:1rem 0 0 1.1rem;color:var(--ink);font-size:.9rem;line-height:1.75}.capability-card li::marker{color:var(--pink)}
+        .care-note{margin-top:4rem;padding:1.6rem 2rem;border-left:6px solid var(--pink);border-radius:7px;background:var(--navy);color:#fff;line-height:1.75}
+        @media(max-width:820px){.topbar{grid-template-columns:1fr auto;gap:.75rem;padding:.75rem 1rem}.page-title{font-size:1rem}.home-link{display:none}.book-btn{font-size:.75rem;padding:.7rem .9rem}.equipment{grid-template-columns:1fr}.equipment:nth-child(even) .equipment-media{order:0}.capability-grid{grid-template-columns:1fr}}
+    </style>
+    <link rel="stylesheet" href="whatsapp-icon.css">
+    <link rel="stylesheet" href="mobile-responsive.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="page-title">Advanced Therapy Equipment</div>
+        <a class="home-link" href="index.html#home">Home</a>
+        <a class="book-btn" href="https://wa.me/919381122225?text=Hi!%20%F0%9F%91%8B%20Welcome%20to%20Chennai%20Skin%20Foundation.%0AThank%20you%20for%20contacting%20us.%20How%20can%20we%20help%20you%20today%3F%20Please%20select%20an%20option%3A%0A1%EF%B8%8F%E2%83%A3%20Skin%20Treatments%0A2%EF%B8%8F%E2%83%A3%20Hair%20Treatments%0A3%EF%B8%8F%E2%83%A3%20Acne%20%26%20Acne-Scar%20Treatment%0A4%EF%B8%8F%E2%83%A3%20Allergy%2C%20Urticaria%20%26%20Eczema%20Care%0A5%EF%B8%8F%E2%83%A3%20Book%20an%20Appointment%0A6%EF%B8%8F%E2%83%A3%20Treatment%20Cost%20%26%20Availability%0A7%EF%B8%8F%E2%83%A3%20Clinic%20Location%20%26%20Timings%0A8%EF%B8%8F%E2%83%A3%20Other%20Enquiries%0APlease%20reply%20with%20the%20option%20number%20or%20briefly%20describe%20your%20concern.%20Our%20team%20will%20assist%20you%20shortly.%0A%0APhone%3A%209381122225">Book Appointment</a>
+    </header>
+    <main>
+        <section class="intro">
+            <p class="eyebrow">Specialised Treatment Technology</p>
+            <h1>Equipment selected for precise, responsible care.</h1>
+            <p>Our specialised therapy units support the treatment of selected skin, hair and nail disorders. Equipment-based procedures are recommended only after clinical evaluation and treatment planning.</p>
+        </section>
+        <section class="equipment-list" aria-label="Clinical equipment">
+            <article class="equipment">
+                <div class="equipment-media"><video autoplay muted loop playsinline preload="metadata" poster="https://static.wixstatic.com/media/7e9a40_ae66234f2d4042ad823f70ad55c2d0bbf000.jpg/v1/fill/w_487,h_855,al_c,lg_1,q_85/7e9a40_ae66234f2d4042ad823f70ad55c2d0bbf000.jpg" src="https://video.wixstatic.com/video/7e9a40_ae66234f2d4042ad823f70ad55c2d0bb/360p/mp4/file.mp4"></video></div>
+                <div class="equipment-copy"><span class="equipment-index">01 / Electrosurgery</span><h2>Conmed Electrosurgery</h2><p>Radio-frequency electrosurgery supports the controlled removal of selected superficial skin lesions and minor dermatological procedures.</p><ul><li>Skin tags and selected warts</li><li>Seborrhoeic keratoses</li><li>Appropriate superficial procedures</li></ul></div>
+            </article>
+            <article class="equipment">
+                <div class="equipment-media"><video autoplay muted loop playsinline preload="metadata" poster="https://static.wixstatic.com/media/7e9a40_a0bf490fb08541d68132fcf0f37d1a93f000.jpg/v1/fill/w_487,h_864,al_c,lg_1,q_85/7e9a40_a0bf490fb08541d68132fcf0f37d1a93f000.jpg" src="https://video.wixstatic.com/video/7e9a40_a0bf490fb08541d68132fcf0f37d1a93/360p/mp4/file.mp4"></video></div>
+                <div class="equipment-copy"><span class="equipment-index">02 / Cryosurgery</span><h2>Brymill Cryosurgery</h2><p>Liquid-nitrogen cryosurgery delivers focused cold treatment for suitable superficial lesions following dermatological assessment.</p><ul><li>Selected warts and keloids</li><li>Alopecia areata treatment protocols</li><li>Selected superficial skin lesions</li></ul></div>
+            </article>
+            <article class="equipment">
+                <div class="equipment-media"><video autoplay muted loop playsinline preload="metadata" poster="https://static.wixstatic.com/media/7e9a40_66e3ba2e573046ffb0b4b04209d90589f000.jpg/v1/fill/w_487,h_864,al_c,lg_1,q_85/7e9a40_66e3ba2e573046ffb0b4b04209d90589f000.jpg" src="https://video.wixstatic.com/video/7e9a40_66e3ba2e573046ffb0b4b04209d90589/360p/mp4/file.mp4"></video></div>
+                <div class="equipment-copy"><span class="equipment-index">03 / Skin Resurfacing</span><h2>Reviderm Microdermabrasion</h2><p>Microdermabrasion provides controlled mechanical exfoliation and may be incorporated into individual treatment plans for suitable patients.</p><ul><li>Selected acne-scar programmes</li><li>Uneven texture and photoageing</li><li>Selected pigmentary concerns</li></ul></div>
+            </article>
+            <article class="equipment">
+                <div class="equipment-media"><video autoplay muted loop playsinline preload="metadata" poster="https://static.wixstatic.com/media/7e9a40_cb2fa2b687b54adc98b1959c3586b218f000.jpg/v1/fill/w_487,h_864,al_c,lg_1,q_85/7e9a40_cb2fa2b687b54adc98b1959c3586b218f000.jpg" src="https://video.wixstatic.com/video/7e9a40_cb2fa2b687b54adc98b1959c3586b218/360p/mp4/file.mp4"></video></div>
+                <div class="equipment-copy"><span class="equipment-index">04 / Phototherapy</span><h2>Daavlin Phototherapy</h2><p>Precisely controlled whole-body UVA and narrow-band UVB phototherapy for selected extensive dermatological conditions.</p><ul><li>Psoriasis and vitiligo</li><li>Atopic dermatitis</li><li>Selected extensive dermatoses</li></ul></div>
+            </article>
+            <article class="equipment">
+                <div class="equipment-media"><video autoplay muted loop playsinline preload="metadata" poster="https://static.wixstatic.com/media/7e9a40_1cee13a288a04ae6831bebe72c50a37cf000.jpg/v1/fill/w_487,h_864,al_c,lg_1,q_85/7e9a40_1cee13a288a04ae6831bebe72c50a37cf000.jpg" src="https://video.wixstatic.com/video/7e9a40_1cee13a288a04ae6831bebe72c50a37c/360p/mp4/file.mp4"></video></div>
+                <div class="equipment-copy"><span class="equipment-index">05 / Targeted Phototherapy</span><h2>Lumera Targeted Phototherapy</h2><p>Focused phototherapy delivers controlled treatment to smaller affected areas while limiting exposure of surrounding skin.</p></div>
+            </article>
+            <article class="equipment">
+                <div class="equipment-media"><video autoplay muted loop playsinline preload="metadata" poster="https://static.wixstatic.com/media/7e9a40_d3a141bc9ed14d68bc055c4a6655b279f000.jpg/v1/fill/w_487,h_864,al_c,lg_1,q_85/7e9a40_d3a141bc9ed14d68bc055c4a6655b279f000.jpg" src="https://video.wixstatic.com/video/7e9a40_d3a141bc9ed14d68bc055c4a6655b279/360p/mp4/file.mp4"></video></div>
+                <div class="equipment-copy"><span class="equipment-index">06 / Focused Light Therapy</span><h2>Lumera Precision Unit</h2><p>A dedicated targeted-light configuration for precise treatment of suitable localised skin conditions.</p></div>
+            </article>
+            <article class="equipment">
+                <div class="equipment-media"><video autoplay muted loop playsinline preload="metadata" poster="https://static.wixstatic.com/media/7e9a40_dc0dae87ff9b4bb7adf3733ee2f2d5b0f000.jpg/v1/fill/w_487,h_864,al_c,lg_1,q_85/7e9a40_dc0dae87ff9b4bb7adf3733ee2f2d5b0f000.jpg" src="https://video.wixstatic.com/video/7e9a40_dc0dae87ff9b4bb7adf3733ee2f2d5b0/360p/mp4/file.mp4"></video></div>
+                <div class="equipment-copy"><span class="equipment-index">07 / Localised Phototherapy</span><h2>Daavlin Hand and Foot Unit</h2><p>A precisely tuned phototherapy unit designed for controlled treatment of conditions affecting the hands, feet and other selected areas.</p></div>
+            </article>
+            <article class="equipment">
+                <div class="equipment-media"><video autoplay muted loop playsinline preload="metadata" poster="https://static.wixstatic.com/media/7e9a40_dad4e11bb6d745abb68bf976b9955645f000.jpg/v1/fill/w_487,h_864,al_c,lg_1,q_85/7e9a40_dad4e11bb6d745abb68bf976b9955645f000.jpg" src="https://video.wixstatic.com/video/7e9a40_dad4e11bb6d745abb68bf976b9955645/360p/mp4/file.mp4"></video></div>
+                <div class="equipment-copy"><span class="equipment-index">08 / Small-Area Treatment</span><h2>Lumera Targeted Treatment Unit</h2><p>Focused treatment for carefully selected small areas, planned according to the diagnosis, site and extent of the condition.</p></div>
+            </article>
+            <article class="equipment">
+                <div class="equipment-media"><video autoplay muted loop playsinline preload="metadata" poster="https://static.wixstatic.com/media/7e9a40_25d385c9d451456eb4d3bffbce566d64f000.jpg/v1/fill/w_487,h_864,al_c,lg_1,q_85/7e9a40_25d385c9d451456eb4d3bffbce566d64f000.jpg" src="https://video.wixstatic.com/video/7e9a40_25d385c9d451456eb4d3bffbce566d64/360p/mp4/file.mp4"></video></div>
+                <div class="equipment-copy"><span class="equipment-index">09 / Diode and RF Platform</span><h2>Candela Syneron E Plus</h2><p>A combined diode-laser and radio-frequency platform used for selected aesthetic and dermatological procedures after suitability assessment.</p><ul><li>Laser hair reduction</li><li>Fractional treatment for selected scars and stretch marks</li><li>Selected skin-tightening and firming procedures</li></ul></div>
+            </article>
+        </section>
+        <section class="capabilities" aria-labelledby="additional-equipment-title">
+            <div class="capability-head"><span class="equipment-index">Brochure Equipment Directory</span><h2 id="additional-equipment-title">Additional laser and therapy capabilities.</h2><p>The printed institute material also identifies the following specialised platforms and treatment modes. They are presented separately here so visitors can understand what each technology is designed to support. Current availability and suitability should be confirmed during consultation.</p></div>
+            <div class="capability-grid">
+                <article class="capability-card" data-number="10"><span class="equipment-index">10 / Diode Laser</span><h3>Lumenis LightSheer</h3><p>A diode-laser platform used for progressive reduction of unwanted hair. Treatment planning considers hair colour and thickness, treatment site, skin type and medical history.</p><ul><li>Multiple sessions are commonly required</li><li>Settings are individualised for safety</li><li>Results and maintenance needs vary</li></ul></article>
+                <article class="capability-card" data-number="11"><span class="equipment-index">11 / Pigment &amp; Tattoo Laser</span><h3>Q-Switched Nd:YAG</h3><p>Short laser pulses target selected pigment and tattoo particles. Accurate diagnosis is essential because not every pigmented lesion should be treated with a laser.</p><ul><li>Selected freckles and pigmentation concerns</li><li>Appropriate tattoo colours</li><li>Test settings may be required</li></ul></article>
+                <article class="capability-card" data-number="12"><span class="equipment-index">12 / Diode + Radiofrequency</span><h3>Syneron ePlus Motif</h3><p>A combined optical and radiofrequency mode described for selected hair-reduction protocols, including larger body areas, after assessment of skin and hair characteristics.</p></article>
+                <article class="capability-card" data-number="13"><span class="equipment-index">13 / Fractional Radiofrequency</span><h3>Syneron ePlus Sublative</h3><p>A fractional radiofrequency treatment mode used in carefully selected programmes for acne scars, texture concerns and skin rejuvenation. Recovery and pigment risk are discussed before treatment.</p></article>
+                <article class="capability-card" data-number="14"><span class="equipment-index">14 / Infrared + Radiofrequency</span><h3>Syneron ePlus Sublime</h3><p>A combined energy mode used for selected non-surgical firming and contour-related aesthetic concerns. Expected improvement is gradual and varies between patients.</p></article>
+                <article class="capability-card" data-number="15"><span class="equipment-index">15 / Surgical Facilities</span><h3>Dermatosurgery Theatre</h3><p>A dedicated procedural setting supporting selected skin surgery, vitiligo procedures, nail surgery and hair-restoration work performed by appropriately trained clinicians.</p><ul><li>Procedure-specific sterile preparation</li><li>Pre-procedure assessment and consent</li><li>Structured aftercare and review</li></ul></article>
+            </div>
+        </section>
+        <p class="care-note">The suitability, expected benefit and possible risks of every equipment-based procedure are discussed during consultation. Results vary according to the condition and individual response.</p>
+    </main>
+<script src="whatsapp-booking.js"></script>
+</body>
+</html>

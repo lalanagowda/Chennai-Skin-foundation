@@ -1,0 +1,11 @@
+CHENNAI SKIN FOUNDATION — HOSTINGER UPLOAD
+
+1. Sign in to Hostinger hPanel.
+2. Open Websites > Manage > File Manager.
+3. Open the public_html folder.
+4. Upload Chennai-Skin-Foundation-Hostinger.zip.
+5. Select the ZIP file and choose Extract.
+6. Make sure index.html is directly inside public_html, not inside an extra nested folder.
+7. Open your domain and test the navigation, videos, images, WhatsApp appointment links and contact form.
+
+The package contains the finished website pages, styles, scripts, images and video assets. Development files and backups are intentionally excluded.

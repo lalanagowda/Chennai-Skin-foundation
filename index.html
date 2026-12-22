@@ -1,0 +1,2612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chennai Skin Foundation - Expert Dermatology Care</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #E91E63;
+            --primary-dark: #C2185B;
+            --primary-light: #F48FB1;
+            --secondary: #00BCD4;
+            --text-dark: #1A1A2E;
+            --text-light: #666;
+            --bg-light: #F8F9FA;
+            --white: #FFFFFF;
+            --accent: #FF6B6B;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* ============ NAVBAR ============ */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            padding: 0.55rem 0;
+            transition: all 0.3s ease;
+            border-bottom: 4px solid transparent;
+            border-image: linear-gradient(90deg, var(--primary), var(--primary-dark), var(--secondary)) 1;
+        }
+
+        .navbar-container {
+            width: min(100%, 1720px);
+            margin: 0 auto;
+            padding: 0 2.5rem;
+            display: grid;
+            grid-template-columns: minmax(310px, 390px) minmax(0, 1fr) auto;
+            column-gap: clamp(1rem, 2vw, 2.5rem);
+            align-items: center;
+        }
+
+        .logo {
+            display: block;
+            min-width: 0;
+        }
+
+        .brand-logo {
+            display: block;
+            width: 100%;
+            max-width: 390px;
+            height: 112px;
+            object-fit: contain;
+            object-position: left center;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: clamp(0.75rem, 1.25vw, 1.5rem);
+            align-items: center;
+            justify-content: center;
+            min-width: 0;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: clamp(0.72rem, 0.76vw, 0.88rem);
+            white-space: nowrap;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            color: var(--primary);
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .nav-dropdown {
+            position: relative;
+        }
+
+        .nav-dropdown-toggle {
+            border: 0;
+            background: transparent;
+            color: var(--text-dark);
+            font: inherit;
+            font-weight: 500;
+            font-size: clamp(0.72rem, 0.76vw, 0.88rem);
+            white-space: nowrap;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .nav-dropdown-toggle::after {
+            content: '⌄';
+            margin-left: 0.3rem;
+            color: var(--primary);
+        }
+
+        .nav-submenu {
+            position: absolute;
+            top: calc(100% + 1rem);
+            left: 50%;
+            transform: translateX(-50%) translateY(-8px);
+            width: 245px;
+            padding: 0.55rem;
+            margin: 0;
+            list-style: none;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 16px 40px rgba(20, 19, 50, 0.16);
+            border: 1px solid rgba(233, 30, 99, 0.12);
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.2s ease;
+        }
+
+        .nav-dropdown:hover .nav-submenu,
+        .nav-dropdown:focus-within .nav-submenu,
+        .nav-dropdown.is-open .nav-submenu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .nav-submenu a {
+            display: block;
+            padding: 0.75rem 0.85rem;
+            border-radius: 8px;
+            font-size: 0.82rem;
+        }
+
+        .nav-submenu a:hover {
+            background: rgba(233, 30, 99, 0.08);
+        }
+
+        .nav-submenu a::after {
+            display: none;
+        }
+
+        .book-btn {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            padding: 0.95rem 2.15rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(233, 30, 99, 0.3);
+            white-space: nowrap;
+        }
+
+        @media (min-width: 769px) and (max-width: 1350px) {
+            .navbar-container {
+                grid-template-columns: minmax(250px, 300px) minmax(0, 1fr) auto;
+                padding: 0 1.25rem;
+                column-gap: 1rem;
+            }
+
+            .brand-logo {
+                height: 92px;
+            }
+
+            .nav-menu {
+                gap: 0.72rem;
+            }
+
+            .nav-menu a {
+                font-size: 0.7rem;
+            }
+
+            .book-btn {
+                padding: 0.82rem 1.25rem;
+                font-size: 0.8rem;
+            }
+        }
+
+        .book-btn:hover {
+            transform: translateY(-4px) scale(1.035);
+            box-shadow: 0 10px 28px rgba(233, 30, 99, 0.42);
+        }
+
+        .book-btn,
+        .btn-primary,
+        .btn-secondary {
+            position: relative;
+            overflow: hidden;
+            transform: translateZ(0);
+        }
+
+        .btn-primary:hover,
+        .btn-secondary:hover {
+            transform: translateY(-4px) scale(1.04);
+            box-shadow: 0 12px 30px rgba(233, 30, 99, 0.3);
+        }
+
+        /* ============ HERO SECTION ============ */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 50%, var(--secondary) 100%);
+            color: var(--white);
+            min-height: 690px;
+            padding: 2rem 2rem 6rem;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-background-film {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            z-index: 0;
+            background: #090812;
+            filter: none;
+        }
+
+        .hero-film-shade {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background: transparent;
+            pointer-events: none;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -5%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(30px); }
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: flex-start;
+            justify-content: flex-end;
+            width: 100%;
+            min-height: 520px;
+        }
+
+        .hero-text {
+            width: auto;
+            margin: 0 1rem 0 0;
+            padding: 0;
+            text-shadow: none;
+        }
+
+        .hero .hero-buttons {
+            gap: 0.8rem;
+            justify-content: flex-end;
+        }
+
+        .hero .btn-primary,
+        .hero .btn-secondary {
+            padding: 1rem 1.9rem;
+            font-size: 1rem;
+            box-shadow: 0 6px 22px rgba(0, 0, 0, 0.18);
+        }
+
+        .hero .btn-secondary {
+            color: var(--primary-dark);
+            border-color: var(--primary-dark);
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .hero-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero-text .subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .hero-text .tagline {
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--white);
+            font-style: italic;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--white);
+            color: var(--primary);
+            padding: 1rem 2.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            padding: 1rem 2.5rem;
+            border: 2px solid var(--white);
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-4px) scale(1.04);
+            box-shadow: 0 12px 30px rgba(233, 30, 99, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-4px) scale(1.04);
+            box-shadow: 0 12px 30px rgba(233, 30, 99, 0.3);
+        }
+
+        .hero-image {
+            position: relative;
+            min-height: 430px;
+            overflow: hidden;
+            border-radius: 20px;
+            background: #090909;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            isolation: isolate;
+        }
+
+        .hero-film {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            background: #090812;
+        }
+
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            margin: 0;
+            opacity: 0;
+            animation: heroStory 24s ease-in-out infinite;
+        }
+
+        .hero-slide:nth-child(1) { animation-delay: 0s; }
+        .hero-slide:nth-child(2) { animation-delay: 6s; }
+        .hero-slide:nth-child(3) { animation-delay: 12s; }
+        .hero-slide:nth-child(4) { animation-delay: 18s; }
+
+        .hero-slide img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            animation: cinematicDrift 6s ease-out infinite;
+        }
+
+        .hero-slide--skin img { object-fit: contain; }
+        .hero-slide--locations { background: #fff1ed; }
+        .hero-slide--locations img { object-fit: contain; }
+
+        .hero-slide::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(6, 8, 18, 0.72) 0%, rgba(6, 8, 18, 0.12) 38%, rgba(6, 8, 18, 0.2) 100%);
+        }
+
+        .hero-slide--locations::after {
+            background: linear-gradient(180deg, rgba(34, 12, 24, 0.64) 0%, rgba(34, 12, 24, 0.05) 38%, transparent 100%);
+        }
+
+        .hero-slide figcaption {
+            position: absolute;
+            z-index: 2;
+            top: 1.4rem;
+            left: 1.6rem;
+            right: 1.6rem;
+            color: #fff;
+            text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
+        }
+
+        .hero-slide figcaption strong {
+            display: block;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.9rem, 3.2vw, 3rem);
+            line-height: 1;
+            margin-bottom: 0.45rem;
+        }
+
+        .hero-slide figcaption span {
+            font-size: 0.95rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .hero-story-status {
+            position: absolute;
+            z-index: 3;
+            left: 1.6rem;
+            right: 1.6rem;
+            bottom: 1.25rem;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.45rem;
+        }
+
+        .hero-story-status span {
+            height: 3px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.4);
+            overflow: hidden;
+        }
+
+        .hero-story-status span::after {
+            content: '';
+            display: block;
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            transform: scaleX(0);
+            transform-origin: left;
+            animation: storyProgress 24s linear infinite;
+        }
+
+        .hero-story-status span:nth-child(1)::after { animation-delay: 0s; }
+        .hero-story-status span:nth-child(2)::after { animation-delay: 6s; }
+        .hero-story-status span:nth-child(3)::after { animation-delay: 12s; }
+        .hero-story-status span:nth-child(4)::after { animation-delay: 18s; }
+
+        @keyframes heroStory {
+            0%, 22% { opacity: 1; z-index: 1; }
+            25%, 100% { opacity: 0; z-index: 0; }
+        }
+
+        @keyframes cinematicDrift {
+            from { transform: scale(1.02) translate3d(0, 0, 0); }
+            to { transform: scale(1.1) translate3d(-1.5%, -1%, 0); }
+        }
+
+        @keyframes storyProgress {
+            0% { transform: scaleX(0); }
+            25%, 100% { transform: scaleX(1); }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hero-slide,
+            .hero-slide img,
+            .hero-story-status span::after {
+                animation: none;
+            }
+
+            .hero-slide:first-child { opacity: 1; }
+        }
+
+        /* ============ THREE PILLARS ============ */
+        .pillars {
+            max-width: none;
+            margin: -5rem auto 4rem;
+            padding: 0 max(2rem, calc((100vw - 1500px) / 2)) 2.75rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.25rem;
+            position: relative;
+            z-index: 10;
+            background: linear-gradient(to bottom, transparent 0 5rem, var(--white) 5rem 100%);
+        }
+
+        .pillar-card {
+            background: var(--white);
+            padding: 3rem 2.5rem;
+            min-height: 365px;
+            border-radius: 18px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,.7);
+        }
+
+        .pillar-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(233, 30, 99, 0.15);
+            border-color: var(--primary);
+        }
+
+        .institute-panels {
+            width: 100%;
+            background: #fff;
+        }
+
+        .institute-panel {
+            margin: 0;
+            width: 100%;
+            line-height: 0;
+            overflow: hidden;
+        }
+
+        .institute-panel img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .about-detail {
+            display: none;
+            scroll-margin-top: 110px;
+            background: #fff;
+        }
+
+        .about-detail.is-active {
+            display: block;
+        }
+
+        .about-detail-visual {
+            margin: 0;
+            line-height: 0;
+        }
+
+        .about-detail-visual img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .about-article {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 4.5rem 2rem 5.5rem;
+        }
+
+        .about-article h2 {
+            margin: 2.75rem 0 1rem;
+            color: #101333;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 3vw, 2.65rem);
+            line-height: 1.2;
+        }
+
+        .about-article h2:first-child {
+            margin-top: 0;
+        }
+
+        .about-article p,
+        .about-article li {
+            color: #555765;
+            font-size: 1.02rem;
+            line-height: 1.9;
+        }
+
+        .about-article p {
+            margin-bottom: 1.25rem;
+        }
+
+        .about-article ul {
+            margin: 1rem 0 1.5rem 1.35rem;
+        }
+
+        .about-article li {
+            margin-bottom: 0.6rem;
+        }
+
+        .home-visual {
+            position: relative;
+            margin: 0;
+            width: 100%;
+            line-height: 0;
+            background: #fff;
+        }
+
+        .home-visual img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .home-visual-cta {
+            position: absolute;
+            left: 40%;
+            bottom: 4.3%;
+            width: 20%;
+            height: 8%;
+            border: 0;
+            border-radius: 999px;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .home-visual-cta:focus-visible {
+            outline: 3px solid var(--primary);
+            outline-offset: 3px;
+        }
+
+        .visual-hotspot {
+            position: absolute;
+            border: 1px solid transparent;
+            border-radius: 24px;
+            background: transparent;
+            cursor: pointer;
+            transition: none;
+            overflow: hidden;
+        }
+
+        .visual-hotspot::after {
+            content: '';
+            position: absolute;
+            width: 58px;
+            height: 58px;
+            left: 50%;
+            top: 28%;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(233,30,99,.42), rgba(233,30,99,.13) 45%, rgba(233,30,99,0) 72%);
+            filter: blur(1px);
+            transform: translate(-50%, -50%) scale(0);
+            transition: transform .35s ease;
+        }
+
+        .visual-hotspot:hover,
+        .visual-hotspot:focus-visible {
+            transform: none;
+            border-color: transparent;
+            background: transparent;
+            box-shadow: none;
+            outline: none;
+        }
+
+        .visual-hotspot:hover::after,
+        .visual-hotspot:focus-visible::after,
+        .visual-hotspot.is-pulsing::after {
+            transform: translate(-50%, -50%) scale(2.2);
+        }
+
+        .result-card-1::after,
+        .result-card-2::after,
+        .result-card-3::after,
+        .result-card-4::after {
+            left: 18%;
+            top: 50%;
+        }
+
+        .diagnostic-card-1{left:8%;top:27%;width:20%;height:49%}.diagnostic-card-2{left:30.5%;top:23%;width:20%;height:50%}.diagnostic-card-3{left:52.5%;top:27%;width:20%;height:49%}.diagnostic-card-4{left:74%;top:24%;width:20%;height:50%}
+        .result-card-1{left:16%;top:20%;width:21%;height:17%}.result-card-2{left:16%;top:42%;width:21%;height:17%}.result-card-3{left:63%;top:20%;width:21%;height:17%}.result-card-4{left:63%;top:42%;width:21%;height:17%}
+
+        .experience-section {
+            padding: clamp(3rem, 6vw, 6rem) max(1.5rem, calc((100vw - 1700px) / 2));
+            background: #faf9f7;
+        }
+
+        .experience-panel {
+            padding: clamp(2.5rem, 5vw, 5rem);
+            border: 1px solid #e5e1dd;
+            border-radius: 30px;
+            background: rgba(255,255,255,.82);
+            box-shadow: 0 18px 60px rgba(17,20,50,.05);
+        }
+
+        .experience-kicker {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: .95rem;
+            letter-spacing: .28em;
+            text-transform: uppercase;
+        }
+
+        .experience-panel h2 {
+            margin: .7rem 0 .35rem;
+            font-family: 'Playfair Display', serif;
+            color: #111432;
+            font-size: clamp(2.4rem, 4vw, 4rem);
+            line-height: 1.1;
+        }
+
+        .experience-intro { color: #666974; font-size: 1.05rem; }
+
+        .counter-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            margin-top: 2.7rem;
+            padding-top: 2.7rem;
+            border-top: 1px solid #e3e1e4;
+        }
+
+        .counter-item {
+            position: relative;
+            padding: 0 clamp(1rem, 3vw, 3.2rem);
+        }
+
+        .counter-item:first-child { padding-left: 0; }
+        .counter-item + .counter-item { border-left: 1px solid #dddde2; }
+        .counter-index { color: var(--primary); font-weight: 700; font-size: .82rem; letter-spacing: .12em; }
+
+        .counter-number {
+            display: inline-block;
+            min-width: 4ch;
+            margin: .45rem 0 .1rem;
+            font-family: 'Playfair Display', serif;
+            color: #111432;
+            font-weight: 700;
+            font-size: clamp(2.5rem, 4vw, 4rem);
+            line-height: 1;
+            font-variant-numeric: tabular-nums;
+            transform-origin: center bottom;
+        }
+
+        .counter-number { transition: color .45s ease, text-shadow .45s ease; }
+        .counter-number.is-counting {
+            color: #252b55;
+            text-shadow: 0 0 22px rgba(229, 19, 102, .13);
+        }
+        .counter-number.is-settled { animation: counterSettle .75s cubic-bezier(.2,.9,.25,1); }
+
+        @keyframes counterSettle {
+            0% { transform: translateY(-3px) scale(1.06); color: var(--primary); }
+            55% { transform: translateY(1px) scale(.995); }
+            100% { transform: none; color: #111432; }
+        }
+
+        .counter-label { color: #656872; }
+
+        .experience-cta {
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: center;
+            gap: 2rem;
+            margin-top: 2.2rem;
+            padding: clamp(2rem, 4vw, 3.5rem);
+            border-radius: 24px;
+            background: #111a3c;
+            color: #fff;
+            overflow: hidden;
+        }
+
+        .experience-cta::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 7px;
+            background: var(--primary);
+        }
+
+        .experience-cta h3 { font: 700 clamp(2rem, 3.2vw, 3.2rem) 'Playfair Display', serif; margin-bottom: .55rem; }
+        .experience-cta p { color: rgba(255,255,255,.82); }
+        .experience-button { display: inline-block; padding: 1.15rem 2rem; border-radius: 9px; background: #fff; color: #111a3c; text-decoration: none; font-weight: 700; white-space: nowrap; transition: .25s; }
+        .experience-button:hover { transform: translateY(-4px) scale(1.035); box-shadow: 0 12px 28px rgba(0,0,0,.2); }
+
+        @media (max-width: 800px) {
+            .counter-grid { grid-template-columns: repeat(2, 1fr); gap: 2rem 0; }
+            .counter-item:nth-child(3) { border-left: 0; padding-left: 0; }
+            .experience-cta { grid-template-columns: 1fr; }
+            .experience-button { text-align: center; }
+        }
+
+        .pillar-icon {
+            width: 62px;
+            height: 62px;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.7rem;
+            color: var(--white);
+        }
+
+        .pillar-card h3 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .pillar-card p {
+            color: var(--text-light);
+            line-height: 1.8;
+            font-size: 0.98rem;
+        }
+
+        /* ============ ABOUT SECTION ============ */
+        .about-section {
+            max-width: 1400px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+        }
+
+        .about-content p {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            line-height: 1.9;
+            font-size: 1rem;
+        }
+
+        .about-highlights {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .highlight-item {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .highlight-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .highlight-item h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .highlight-item p {
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+        }
+
+        /* ============ TREATMENTS SECTION ============ */
+        .treatments {
+            background: var(--bg-light);
+            padding: 5rem 2rem;
+            margin: 3rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 1400px;
+            margin: 0 auto 3rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .treatments-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .treatment-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 1px solid #f0f0f0;
+            cursor: pointer;
+        }
+
+        .treatment-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 50px rgba(233, 30, 99, 0.2);
+            border-color: var(--primary);
+        }
+
+        .treatment-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--white);
+            overflow: hidden;
+        }
+
+        .treatment-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .treatment-content {
+            padding: 2rem;
+        }
+
+        .treatment-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            color: var(--text-dark);
+        }
+
+        .treatment-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .learn-more {
+            color: var(--primary);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .treatment-card:hover .learn-more {
+            gap: 0.8rem;
+            color: var(--primary-dark);
+        }
+
+        .treatments-explore {
+            display: flex;
+            justify-content: center;
+            margin-top: 2.75rem;
+        }
+
+        .explore-treatments-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.7rem;
+            min-width: 190px;
+            padding: 0.95rem 1.7rem;
+            border: 1px solid var(--primary);
+            border-radius: 999px;
+            background: var(--primary);
+            color: var(--white);
+            font-weight: 600;
+            box-shadow: 0 8px 24px rgba(233, 30, 99, 0.18);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+        }
+
+        .explore-treatments-btn:hover {
+            transform: translateY(-3px);
+            background: var(--primary-dark);
+            box-shadow: 0 12px 30px rgba(233, 30, 99, 0.28);
+        }
+
+        .digital-profile {
+            max-width: 1400px;
+            margin: 2rem auto 4rem;
+            padding: 0 2rem;
+        }
+
+        .digital-profile-frame {
+            position: relative;
+            overflow: hidden;
+            padding: 3.25rem;
+            border: 1px solid rgba(233, 30, 99, 0.16);
+            border-radius: 22px;
+            background: var(--white);
+            box-shadow: 0 14px 45px rgba(15, 23, 55, 0.08);
+        }
+
+        .digital-profile-frame::before {
+            content: '';
+            position: absolute;
+            inset: 0 auto 0 0;
+            width: 5px;
+            background: var(--primary);
+        }
+
+        .digital-profile-label {
+            margin-bottom: 0.7rem;
+            color: var(--primary);
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+        }
+
+        .digital-profile h2 {
+            margin-bottom: 1.2rem;
+            color: var(--text-dark);
+            font-size: clamp(1.8rem, 3vw, 2.65rem);
+            line-height: 1.22;
+        }
+
+        .digital-profile-copy {
+            max-width: 1050px;
+        }
+
+        .digital-profile-copy p {
+            margin-bottom: 0.75rem;
+            color: var(--text-light);
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        .social-profile-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.85rem;
+            margin-top: 1.7rem;
+        }
+
+        .social-profile-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.78rem 1.15rem;
+            border: 1px solid #e4e6ec;
+            border-radius: 10px;
+            background: #fff;
+            color: var(--text-dark);
+            font-weight: 600;
+            transition: transform 0.22s ease, border-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+        }
+
+        .social-profile-link:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary);
+            color: var(--primary);
+            box-shadow: 0 8px 22px rgba(15, 23, 55, 0.09);
+        }
+
+        .treatment-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 3000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            background: rgba(8, 8, 20, 0.72);
+            backdrop-filter: blur(7px);
+        }
+
+        .treatment-modal.is-open { display: flex; }
+
+        .treatment-dialog {
+            position: relative;
+            width: min(850px, 100%);
+            max-height: min(82vh, 820px);
+            overflow-y: auto;
+            padding: clamp(2rem, 5vw, 4rem);
+            border-radius: 24px;
+            background: #fff;
+            box-shadow: 0 28px 90px rgba(0, 0, 0, 0.32);
+            animation: treatmentPop .28s ease-out;
+        }
+
+        @keyframes treatmentPop {
+            from { opacity: 0; transform: translateY(24px) scale(.96); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .treatment-close {
+            position: sticky;
+            z-index: 2;
+            top: 0;
+            float: right;
+            width: 46px;
+            height: 46px;
+            margin: -1.3rem -1.3rem 0 1rem;
+            border: 0;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #fff;
+            font-size: 1.55rem;
+            cursor: pointer;
+            box-shadow: 0 8px 22px rgba(233, 30, 99, .3);
+        }
+
+        .treatment-modal-content h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--text-dark);
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 1.1rem;
+        }
+
+        .treatment-modal-content h3 {
+            color: var(--primary-dark);
+            font-size: 1.25rem;
+            margin: 2rem 0 .7rem;
+        }
+
+        .treatment-modal-content p,
+        .treatment-modal-content li {
+            color: var(--text-light);
+            font-size: 1rem;
+            line-height: 1.85;
+        }
+
+        .treatment-modal-content p { margin-bottom: 1rem; }
+        .treatment-modal-content ul { margin: .7rem 0 1rem 1.4rem; }
+        .treatment-modal-content li { margin-bottom: .35rem; }
+        body.modal-open { overflow: hidden; }
+
+        /* ============ FACILITIES SECTION ============ */
+        .diagnostic-overview {
+            position: relative;
+            padding: clamp(3.5rem, 6vw, 6.5rem) max(1.5rem, calc((100vw - 1740px) / 2));
+            border-left: 10px solid var(--primary);
+            background: #faf9f7;
+        }
+
+        .diagnostic-overview .section-kicker {
+            margin-bottom: .8rem;
+            color: var(--primary);
+            font-size: .95rem;
+            font-weight: 700;
+            letter-spacing: .28em;
+            text-transform: uppercase;
+        }
+
+        .diagnostic-overview h2 {
+            color: #111936;
+            font: 700 clamp(2.5rem, 4.5vw, 4.4rem)/1.08 'Playfair Display', serif;
+        }
+
+        .diagnostic-overview .section-lead {
+            margin-top: .8rem;
+            color: #626671;
+            font-size: clamp(1rem, 1.4vw, 1.25rem);
+        }
+
+        .diagnostic-list {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: clamp(1.4rem, 2.2vw, 2.5rem);
+            margin-top: 2.7rem;
+            padding-top: 2.2rem;
+            border-top: 2px solid #d8d9df;
+        }
+
+        .diagnostic-item { position: relative; }
+        .diagnostic-item::before {
+            content: '';
+            position: absolute;
+            top: -2.62rem;
+            left: .8rem;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--primary);
+        }
+
+        .diagnostic-item img {
+            width: 100%;
+            aspect-ratio: 3 / 2;
+            object-fit: cover;
+            border-radius: 15px;
+            transition: transform .45s ease, box-shadow .45s ease;
+        }
+
+        .diagnostic-item:hover img {
+            transform: translateY(-7px);
+            box-shadow: 0 18px 34px rgba(17, 25, 54, .16);
+        }
+
+        .diagnostic-meta {
+            display: block;
+            margin-top: 1.9rem;
+            color: var(--primary);
+            font-size: .78rem;
+            font-weight: 700;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+        }
+
+        .diagnostic-item h3 {
+            margin: .55rem 0 .55rem;
+            color: #111936;
+            font: 700 clamp(1.55rem, 2vw, 2rem) 'Playfair Display', serif;
+        }
+
+        .diagnostic-item p { color: #656973; line-height: 1.65; }
+
+        .diagnostic-note {
+            margin-top: 3rem;
+            padding: 1.25rem 1.75rem;
+            border-left: 7px solid var(--primary);
+            border-radius: 6px;
+            background: #111a3c;
+            color: #fff;
+        }
+
+        @media (max-width: 1050px) {
+            .diagnostic-list { grid-template-columns: repeat(2, 1fr); row-gap: 3rem; }
+            .diagnostic-item:nth-child(n+3)::before { display: none; }
+        }
+
+        @media (max-width: 620px) {
+            .diagnostic-overview { border-left-width: 5px; }
+            .diagnostic-list { grid-template-columns: 1fr; border-top: 0; padding-top: 0; }
+            .diagnostic-item::before { display: none; }
+        }
+        .facilities {
+            max-width: 1400px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .facilities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .facility-item {
+            background: linear-gradient(135deg, rgba(233, 30, 99, 0.05) 0%, rgba(0, 188, 212, 0.05) 100%);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid rgba(233, 30, 99, 0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .facility-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            background: linear-gradient(135deg, rgba(233, 30, 99, 0.1) 0%, rgba(0, 188, 212, 0.1) 100%);
+        }
+
+        .facility-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .facility-item h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .facility-item p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* ============ DOCTOR SECTION ============ */
+        .doctor-section {
+            background: linear-gradient(135deg, var(--text-dark) 0%, #2D3E50 100%);
+            color: var(--white);
+            padding: 5rem 2rem;
+            margin: 3rem 0;
+        }
+
+        .doctor-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .doctor-image {
+            position: relative;
+        }
+
+        .doctor-image img {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        .doctor-info h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .doctor-title {
+            color: var(--primary-light);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .doctor-info p {
+            line-height: 1.9;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+            opacity: 0.95;
+        }
+
+        .credentials {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 12px;
+            margin-top: 2rem;
+            border-left: 4px solid var(--primary);
+        }
+
+        .credentials h4 {
+            margin-bottom: 1rem;
+        }
+
+        .credentials ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .credentials li {
+            margin-bottom: 0.5rem;
+            display: flex;
+            gap: 0.8rem;
+            align-items: flex-start;
+        }
+
+        .credentials li::before {
+            content: '✓';
+            color: var(--primary-light);
+            font-weight: bold;
+            min-width: 20px;
+        }
+
+        /* ============ SUCCESS SECTION ============ */
+        .success-section {
+            max-width: 1400px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .success-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(233, 30, 99, 0.2);
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.95;
+        }
+
+        /* ============ CTA SECTION ============ */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 50%, var(--secondary) 100%);
+            color: var(--white);
+            padding: 4rem 2rem;
+            text-align: center;
+            margin: 3rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+        }
+
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        /* ============ LOCATIONS ============ */
+        .contact-panel {
+            max-width: 980px;
+            margin: 0 auto 5rem;
+            padding: clamp(2rem, 5vw, 4.5rem);
+            background: var(--white);
+            border: 1px solid #ece8ea;
+            border-radius: 18px;
+            box-shadow: 0 18px 50px rgba(17, 20, 50, 0.07);
+        }
+
+        .contact-panel h2 {
+            color: var(--text-dark);
+            font-size: clamp(2rem, 4vw, 3rem);
+            line-height: 1.15;
+            margin-bottom: 2.6rem;
+        }
+
+        .contact-form {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.8rem 2rem;
+        }
+
+        .contact-field {
+            display: grid;
+            gap: 0.65rem;
+        }
+
+        .contact-field.full {
+            grid-column: 1 / -1;
+        }
+
+        .contact-field label {
+            color: var(--text-dark);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .contact-field input,
+        .contact-field textarea {
+            width: 100%;
+            border: 0;
+            border-bottom: 2px solid #202020;
+            border-radius: 0;
+            padding: 0.65rem 0;
+            background: transparent;
+            color: var(--text-dark);
+            font: inherit;
+            outline: none;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .contact-field textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .contact-field input:focus,
+        .contact-field textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 3px 0 -1px rgba(233, 30, 99, 0.16);
+        }
+
+        .contact-submit {
+            grid-column: 1 / -1;
+            justify-self: start;
+            min-width: 155px;
+            margin-top: 0.25rem;
+            padding: 0.9rem 1.8rem;
+            border: 0;
+            border-radius: 999px;
+            background: var(--text-dark);
+            color: var(--white);
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .contact-submit:hover {
+            transform: translateY(-2px);
+            background: var(--primary);
+            box-shadow: 0 10px 24px rgba(233, 30, 99, 0.24);
+        }
+
+        .contact-status {
+            grid-column: 1 / -1;
+            min-height: 1.4em;
+            color: var(--primary-dark);
+            font-size: 0.88rem;
+        }
+
+        .locations {
+            max-width: 1400px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        @media (max-width: 640px) {
+            .contact-form { grid-template-columns: 1fr; }
+            .contact-field.full { grid-column: auto; }
+            .contact-submit, .contact-status { grid-column: auto; }
+        }
+
+        .locations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .location-card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid #f0f0f0;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .location-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+            box-shadow: 0 15px 40px rgba(233, 30, 99, 0.15);
+        }
+
+        .location-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.8rem;
+            margin: 0 auto 1rem;
+        }
+
+        .location-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .location-details {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .location-phone {
+            background: var(--primary);
+            color: var(--white);
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .location-phone:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* ============ FOOTER ============ */
+        footer {
+            background: var(--text-dark);
+            color: #aaa;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        .footer-section h4 {
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .footer-section a {
+            color: #aaa;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin: 1rem 0;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #444;
+            padding-top: 2rem;
+            font-size: 0.9rem;
+        }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 768px) {
+            .navbar-container {
+                display: flex;
+            }
+
+            .nav-menu {
+                display: none;
+            }
+
+            .logo {
+                min-width: 0;
+            }
+
+            .brand-logo {
+                width: 250px;
+                max-width: 62vw;
+                height: 82px;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                min-height: 720px;
+                align-items: flex-start;
+            }
+
+            .hero-film-shade {
+                background: transparent;
+            }
+
+            .hero-text {
+                width: 100%;
+                margin: 0 0.25rem 0;
+                padding-top: 0;
+                text-align: right;
+            }
+
+            .hero .hero-buttons {
+                justify-content: flex-end;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .pillars {
+                margin-top: -2rem;
+                padding-left: 1rem;
+                padding-right: 1rem;
+                background: linear-gradient(to bottom, transparent 0 2rem, var(--white) 2rem 100%);
+            }
+
+            .pillar-card {
+                min-height: 0;
+            }
+
+            .about-section,
+            .doctor-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                width: 100%;
+                text-align: center;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .doctor-section {
+                padding: 3rem 2rem;
+            }
+
+            .cta-section h2 {
+                font-size: 2rem;
+            }
+        }
+
+        /* ============ ANIMATIONS ============ */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .treatment-card {
+            animation: fadeInUp 0.6s ease-out backwards;
+        }
+
+        .treatment-card:nth-child(1) { animation-delay: 0.1s; }
+        .treatment-card:nth-child(2) { animation-delay: 0.2s; }
+        .treatment-card:nth-child(3) { animation-delay: 0.3s; }
+        .treatment-card:nth-child(4) { animation-delay: 0.4s; }
+        body, button, input, textarea, select, h1, h2, h3, h4, h5, h6 { font-family: 'Poppins', sans-serif !important; }
+    </style>
+    <link rel="stylesheet" href="mobile-responsive.css?v=20260926-3">
+    <style id="mobile-navigation-critical">
+        .mobile-menu-toggle,.book-label-short{display:none}
+        .hero#home{width:100%;height:auto!important;min-height:0!important;aspect-ratio:16/9;padding:0!important;background:#090812}
+        .hero#home .hero-background-film{width:100%;height:100%;object-fit:contain!important;object-position:center!important;background:#090812}
+        @media(max-width:900px){
+            .navbar-container{position:relative;display:grid!important;grid-template-columns:minmax(0,1fr) 42px auto!important;align-items:center;gap:.45rem;padding:0 .65rem!important}
+            .navbar .brand-logo{width:min(34vw,150px)!important;height:64px!important}
+            .mobile-menu-toggle{display:inline-flex!important;width:42px!important;height:42px!important;min-width:42px!important;flex:0 0 42px!important;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0!important;border:1px solid rgba(233,30,99,.25)!important;border-radius:9px!important;background:#fff!important;color:#111432!important;box-shadow:none!important}
+            .mobile-menu-toggle span{display:block!important;width:20px!important;height:2px!important;min-height:2px!important;border-radius:5px;background:#111432!important;transition:.2s}
+            .mobile-menu-toggle.is-open span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+            .mobile-menu-toggle.is-open span:nth-child(2){opacity:0}
+            .mobile-menu-toggle.is-open span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+            .navbar .nav-menu{display:none!important}
+            .navbar .nav-menu.is-mobile-open{position:absolute!important;top:calc(100% + .5rem)!important;left:.7rem!important;right:.7rem!important;z-index:2000!important;display:flex!important;max-height:calc(100vh - 100px);flex-direction:column!important;align-items:stretch!important;gap:0!important;overflow-y:auto;padding:.65rem!important;border:1px solid rgba(233,30,99,.16);border-radius:14px;background:#fff;box-shadow:0 20px 48px rgba(17,20,50,.2)}
+            .navbar .nav-menu>li{display:block!important;width:100%!important}
+            .navbar .nav-menu>li>a,.navbar .nav-dropdown-toggle{display:flex!important;width:100%!important;min-height:46px;align-items:center;justify-content:space-between;padding:.72rem .85rem!important;border-radius:9px;font-size:.86rem!important;text-align:left}
+            .navbar .nav-submenu{position:static!important;width:100%!important;display:none;transform:none!important;margin:.15rem 0 .45rem!important;padding:.3rem .4rem .3rem 1rem!important;border:0!important;border-left:2px solid #e91e63!important;border-radius:0!important;box-shadow:none!important;opacity:1!important;visibility:visible!important}
+            .navbar .nav-dropdown.is-open .nav-submenu{display:block!important}
+            .navbar .book-btn{justify-self:end;padding:.65rem .72rem!important;font-size:.67rem!important}
+            .book-label-full{display:inline!important}.book-label-short{display:none!important}
+        }
+        @media(max-width:390px){
+            .navbar-container{grid-template-columns:minmax(0,1fr) 40px auto!important;gap:.35rem;padding:0 .5rem!important}
+            .navbar .brand-logo{width:min(31vw,112px)!important;height:58px!important}
+            .mobile-menu-toggle{width:40px!important;height:40px!important;min-width:40px!important;flex-basis:40px!important}
+            .navbar .book-btn{padding:.58rem .55rem!important;font-size:.61rem!important}
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="logo"><img class="brand-logo" src="assets/csf-original-logo.png" alt="Chennai Skin Foundation &amp; Yesudian Research Institute"></div>
+            <button class="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="primary-navigation" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-menu" id="primary-navigation">
+                <li><a href="#home">Home</a></li>
+                <li class="nav-dropdown">
+                    <button class="nav-dropdown-toggle" type="button" aria-haspopup="true" aria-expanded="false">About Us</button>
+                    <ul class="nav-submenu">
+                        <li><a href="about-foundation.html">About Foundation</a></li>
+                        <li><a href="about-doctor.html">About Dr. S. Murugusundram</a></li>
+                    </ul>
+                </li>
+                <li><a href="diagnostic-facilities.html">Advanced Diagnostic Facilities</a></li>
+                <li><a href="treatments.html">Treatments</a></li>
+                <li><a href="equipments.html">Equipments</a></li>
+                <li><a href="reviews.html">Reviews</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="book-btn" onclick="scrollToContact()" aria-label="Book an appointment through WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i><span class="book-label-full">Book Appointment</span><span class="book-label-short">Book</span></button>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <video class="hero-background-film" autoplay muted loop playsinline preload="auto" poster="assets/skin.png" aria-hidden="true">
+            <source src="assets/csf-treatment-film.mp4" type="video/mp4">
+        </video>
+        <div class="hero-film-shade" aria-hidden="true"></div>
+    </section>
+
+    <!-- THREE PILLARS -->
+    <section class="pillars">
+        <div class="pillar-card">
+            <div class="pillar-icon"><i class="fas fa-layer-group"></i></div>
+            <h3>Advanced Skin Care</h3>
+            <p>Comprehensive diagnosis and personalised treatment for medical, surgical and aesthetic skin concerns using evidence-based dermatology.</p>
+        </div>
+        <div class="pillar-card">
+            <div class="pillar-icon"><i class="fas fa-seedling"></i></div>
+            <h3>Hair &amp; Scalp Expertise</h3>
+            <p>Advanced evaluation and personalised treatment for hair loss, scalp disorders and hair-restoration needs.</p>
+        </div>
+        <div class="pillar-card">
+            <div class="pillar-icon"><i class="fas fa-microscope"></i></div>
+            <h3>Research-Led Patient Care</h3>
+            <p>Combining clinical expertise, dermatological research and compassionate care to improve every patient’s skin and hair health.</p>
+        </div>
+    </section>
+
+    <!-- ABOUT FOUNDATION -->
+    <section class="about-detail" id="about-foundation">
+        <figure class="about-detail-visual">
+            <img src="assets/about-foundation-hero.png" alt="About Chennai Skin Foundation and Yesudian Research Institute">
+        </figure>
+        <article class="about-article">
+            <h2>A Centre Dedicated to Skin, Hair and Nail Health</h2>
+            <p>Chennai Skin Foundation &amp; Yesudian Research Institute was established as a comprehensive centre for the diagnosis, treatment, education and research of skin, hair and nail disorders.</p>
+            <p>Inspired by the principles of our mentor, Prof. Patrick Yesudian, the institute was created to bring specialised dermatological services together under one roof. Our approach combines clinical expertise, advanced diagnostic facilities, structured treatment protocols, professional training and patient education.</p>
+            <p>The institute is guided by the principle <strong>“Primum Non Nocere” — “First, Do No Harm.”</strong> This philosophy shapes every aspect of our work, from clinical decision-making and treatment planning to research, education and community service.</p>
+
+            <h2>Skin Health Is More Than Appearance</h2>
+            <p>The skin is the body’s largest organ. Along with the hair, nails, glands and nerve endings, it performs several essential functions, including protection, temperature regulation, sensation and the reflection of internal health.</p>
+            <p>Skin disorders can affect far more than physical appearance. They may influence a person’s comfort, confidence, emotional wellbeing, relationships, employment and overall quality of life.</p>
+            <p>Conditions such as psoriasis, vitiligo, immunological disorders and lymphoproliferative diseases require accurate diagnosis, specialist evaluation and long-term medical care. Delayed treatment, misinformation and unscientific remedies may worsen these conditions and increase the physical, emotional and financial burden experienced by patients.</p>
+
+            <h2>Addressing Myths and Misinformation</h2>
+            <p>Many skin conditions are misunderstood or incorrectly labelled. Some patients experience social stigma because of the mistaken belief that every visible skin disorder is contagious.</p>
+            <p>Conditions such as vitiligo may be incorrectly associated with leprosy, while chronic diseases such as psoriasis are sometimes promoted as permanently curable through unproven treatments. Psoriasis is generally a long-term condition that may not have a permanent cure, but it can often be effectively controlled with appropriate medical care.</p>
+            <p>Chennai Skin Foundation is committed to establishing facts, correcting misconceptions and helping patients make informed decisions based on scientific evidence.</p>
+
+            <h2>Education, Research and Professional Training</h2>
+            <p>Patient education is an important part of dermatological care. When people understand their condition, possible triggers, treatment options and the importance of follow-up, they are better equipped to participate in their own care.</p>
+            <p>The institute also supports dermatology education and professional development through clinical training, academic discussions, workshops and research activities. By connecting treatment with education and research, we aim to contribute to the continued advancement of dermatological science.</p>
+
+            <h2>Our Aims and Objectives</h2>
+            <p>Our work is centred on five primary objectives:</p>
+            <ul>
+                <li>To break myths and establish reliable facts about skin, hair and nail disorders.</li>
+                <li>To discourage quackery and promote ethical, evidence-based treatment.</li>
+                <li>To educate patients, families and communities about dermatological health.</li>
+                <li>To provide comprehensive diagnostic, preventive, treatment and research facilities.</li>
+                <li>To make specialised dermatological care accessible and affordable.</li>
+            </ul>
+
+            <h2>Compassionate and Responsible Care</h2>
+            <p>Every patient’s condition, medical history and treatment needs are different. Our objective is to provide appropriate and personalised care while respecting the patient’s dignity, concerns and quality of life.</p>
+            <p>Through clinical excellence, education, research and community engagement, Chennai Skin Foundation &amp; Yesudian Research Institute continues to work towards better understanding, better treatment and better outcomes for people living with skin, hair and nail disorders.</p>
+        </article>
+    </section>
+
+    <!-- ABOUT DR. S. MURUGUSUNDRAM -->
+    <section class="about-detail" id="about-doctor">
+        <figure class="about-detail-visual">
+            <img src="assets/about-doctor-hero.png" alt="About Dr. S. Murugusundram, Founder and Medical Director">
+        </figure>
+        <article class="about-article">
+            <h2>Clinical Expertise and Academic Leadership</h2>
+            <p>Dr. S. Murugusundram is an interventional dermatologist, dermatosurgeon and dermato-trichologist. He is the Founder and Medical Director of Chennai Skin Foundation &amp; Yesudian Research Institute.</p>
+            <p>He completed his medical education at Kilpauk Medical College and pursued postgraduate training in dermatology at Madras Medical College. His clinical approach is built on systematic evaluation, evidence-based diagnosis, appropriate treatment selection and the responsible use of evolving dermatological technologies.</p>
+            <p>His areas of professional interest include medical dermatology, dermatosurgery, hair and scalp disorders, vitiligo, clinical research and dermatology education.</p>
+
+            <h2>A Vision for Comprehensive Dermatological Care</h2>
+            <p>Dr. Murugusundram envisioned an institutional centre dedicated to skin, hair and nail health, built upon the principles of his mentor, Prof. Patrick Yesudian.</p>
+            <p>This vision led to the establishment of Chennai Skin Foundation &amp; Yesudian Research Institute on <strong>7 March 2012</strong>. The institute was created to bring diagnostic services, advanced treatment, clinical research, professional training and patient education together within one specialised centre.</p>
+            <p>Today, the institute continues to follow a patient-centred and academically driven approach to dermatological care.</p>
+
+            <h2>Contribution to Hair and Trichology Research</h2>
+            <p>Dr. Murugusundram has contributed extensively to the field of hair and scalp disorders. He is the Founder Secretary of the Hair Research Society of India and the Founder and Executive Editor of the <em>International Journal of Trichology</em>.</p>
+            <p>His work has supported greater academic engagement, scientific discussion and professional education in trichology. He has also contributed to conferences, workshops, lectures and publications focused on clinical hair disorders and their treatment.</p>
+
+            <h2>Vitiligo Education and Awareness</h2>
+            <p>As the Founder of the Vitiligo Academy of India, Dr. Murugusundram has worked to improve understanding of vitiligo and address the misconceptions and social stigma associated with the condition.</p>
+            <p>His work emphasises that vitiligo requires scientific understanding, compassionate communication and appropriate dermatological care. Patient and public education remain important parts of his approach.</p>
+
+            <h2>Research and Professional Education</h2>
+            <p>Dr. Murugusundram has maintained a strong interest in clinical research and emerging therapeutic approaches. His academic work has included clinical trials, evaluation of new treatments, research involving stem cells, professional lectures, workshops and dermatology publications.</p>
+            <p>He has also supported the training of nurses, postgraduate students and practising doctors through the academic and clinical facilities available at the institute.</p>
+
+            <h2>Patient and Community Education</h2>
+            <p>Beyond clinical practice, Dr. Murugusundram has been actively involved in programmes intended to improve public understanding of skin diseases.</p>
+            <p>These initiatives have addressed conditions such as vitiligo, psoriasis and leprosy while working to correct myths and reduce stigma. He also introduced <em>Thol Malar</em>, a Tamil publication created to educate the public about dermatological conditions in an accessible language.</p>
+
+            <h2>Expanding Access to Dermatological Care</h2>
+            <p>Dr. Murugusundram has organised skin camps and community initiatives in rural areas to help underserved patients access dermatological consultation and treatment.</p>
+            <p>His work reflects a commitment to making specialist care available beyond major clinical settings, particularly for patients who may face financial or geographical barriers.</p>
+
+            <h2>Continuing the Mission</h2>
+            <p>Through Chennai Skin Foundation &amp; Yesudian Research Institute, Dr. Murugusundram continues to bring together clinical care, research, education and community service.</p>
+            <p>His professional journey is guided by a clear purpose: to improve scientific understanding, challenge misinformation, advance dermatology education and provide responsible, compassionate care for people affected by skin, hair and nail disorders.</p>
+        </article>
+    </section>
+
+    <!-- HOME INSTITUTE AND FOUNDER PANELS -->
+    <section class="institute-panels" id="home-panels" aria-label="Chennai Skin Foundation and founder">
+        <figure class="institute-panel">
+            <img src="assets/csf-institute-panel.png" alt="Chennai Skin Foundation and Yesudian Research Institute overview">
+        </figure>
+        <figure class="institute-panel">
+            <img src="assets/csf-founder-panel.png" alt="Founder and Medical Director Dr. S. Murugusundram">
+        </figure>
+    </section>
+
+    <section class="digital-profile" aria-labelledby="digital-profile-title">
+        <div class="digital-profile-frame">
+            <p class="digital-profile-label">Digital Dermatology</p>
+            <div class="digital-profile-copy">
+                <h2 id="digital-profile-title">Dr. S. Murugusundram — A Leading Voice in Digital Dermatology</h2>
+                <p>Trusted by a growing community of <strong>110K+ followers</strong>, Dr. S. Murugusundram makes reliable skin and hair education accessible through social media.</p>
+                <p>His popular reels and videos simplify complex dermatology topics, challenge common myths and promote informed healthcare decisions.</p>
+                <p>Across Instagram, Facebook and YouTube, he has created a trusted digital presence where <strong>medical expertise meets meaningful public education</strong>.</p>
+            </div>
+            <div class="social-profile-links" aria-label="Dr. S. Murugusundram social media profiles">
+                <a class="social-profile-link" href="https://www.instagram.com/chennaiskinfoundation?igsi=Z2czOHBnd2szd2J5" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram" aria-hidden="true"></i> Instagram</a>
+                <a class="social-profile-link" href="https://www.facebook.com/drmurugusundram/" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f" aria-hidden="true"></i> Facebook</a>
+                <a class="social-profile-link" href="https://youtube.com/@drsmurugusundram6901?si=lZBkM1s12TAZIGno" target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube" aria-hidden="true"></i> YouTube</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- TREATMENTS SECTION -->
+    <section class="treatments" id="treatments">
+        <div class="section-header">
+            <h2>Our Treatment Areas</h2>
+            <p>Comprehensive care for a wide range of skin, hair, and nail conditions with evidence-based treatments</p>
+        </div>
+        <div class="treatments-grid">
+            <div class="treatment-card">
+                <div class="treatment-image">
+                    <img src="https://static.wixstatic.com/media/7e9a40_0cd629317bd649a18a6249522381a7e9~mv2.jpg/v1/fill/w_400,h_300,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/7e9a40_0cd629317bd649a18a6249522381a7e9~mv2.jpg" alt="Acne Treatment">
+                </div>
+                <div class="treatment-content">
+                    <h3>Acne Treatment</h3>
+                    <p>Comprehensive management of acne vulgaris and acne scarring using advanced techniques and proven protocols.</p>
+                    <a href="#" class="learn-more" data-treatment="acne"><span>Learn More</span> <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="treatment-card">
+                <div class="treatment-image">
+                    <img src="https://static.wixstatic.com/media/7e9a40_7d382a20e070462d80cc27dc9492fb3e~mv2.jpg/v1/fill/w_400,h_300,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/7e9a40_7d382a20e070462d80cc27dc9492fb3e~mv2.jpg" alt="Allergy Treatment">
+                </div>
+                <div class="treatment-content">
+                    <h3>Skin Allergies</h3>
+                    <p>Expert diagnosis and management of allergic contact dermatitis, irritant reactions, and urticaria.</p>
+                    <a href="#" class="learn-more" data-treatment="allergies"><span>Learn More</span> <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="treatment-card">
+                <div class="treatment-image">
+                    <img src="https://static.wixstatic.com/media/7e9a40_462d899039fd4b7c8dba31a14a5ceb99~mv2.jpg/v1/fill/w_400,h_300,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/7e9a40_462d899039fd4b7c8dba31a14a5ceb99~mv2.jpg" alt="Urticaria">
+                </div>
+                <div class="treatment-content">
+                    <h3>Urticaria (Hives)</h3>
+                    <p>Treatment for acute and chronic hives with personalized management strategies and preventive care.</p>
+                    <a href="#" class="learn-more" data-treatment="urticaria"><span>Learn More</span> <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="treatment-card">
+                <div class="treatment-image">
+                    <img src="https://static.wixstatic.com/media/7e9a40_265422e2aa7a4e57ad47207de60fe144~mv2.jpg/v1/fill/w_400,h_300,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/7e9a40_265422e2aa7a4e57ad47207de60fe144~mv2.jpg" alt="Eczema Treatment">
+                </div>
+                <div class="treatment-content">
+                    <h3>Eczema</h3>
+                    <p>Comprehensive management of atopic dermatitis and other eczematous conditions with holistic care approach.</p>
+                    <a href="#" class="learn-more" data-treatment="eczema"><span>Learn More</span> <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="treatments-explore">
+            <a class="explore-treatments-btn" href="treatments.html">Explore More <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+    </section>
+
+    <div class="treatment-modal" id="treatment-modal" role="dialog" aria-modal="true" aria-labelledby="treatment-modal-title">
+        <div class="treatment-dialog">
+            <button class="treatment-close" type="button" aria-label="Close treatment information">×</button>
+            <div class="treatment-modal-content"></div>
+        </div>
+    </div>
+
+    <template id="treatment-acne">
+        <article><h2>Understanding Acne</h2><p>Acne develops when the pores of the skin become blocked by excess oil, dead skin cells and inflammation. It can affect teenagers and adults and may appear on the face, chest, shoulders or back.</p><h3>How Does It Appear?</h3><p>Acne may present as:</p><ul><li>Blackheads and whiteheads</li><li>Red or pus-filled pimples</li><li>Painful lumps beneath the skin</li><li>Dark marks after the pimples heal</li><li>Depressed or raised acne scars</li></ul><p>Occasional pimples are common. However, repeated breakouts, painful acne, persistent pigmentation or early scarring require dermatological evaluation.</p><h3>Our Approach</h3><p>At Chennai Skin Foundation, acne is assessed according to its type, severity, skin characteristics and possible hormonal or lifestyle influences. The first priority is to control active acne and prevent further scarring. Pigmentation and existing scars are evaluated separately, as each requires an individual treatment plan.</p></article>
+    </template>
+
+    <template id="treatment-allergies">
+        <article><h2>Understanding Skin Allergies</h2><p>A skin allergy occurs when the skin reacts to a substance that is normally harmless. Similar-looking rashes may also develop through direct irritation, infection or an underlying skin disorder. Identifying the correct cause is therefore important.</p><h3>How Does It Appear?</h3><p>A skin allergy may cause:</p><ul><li>Sudden or persistent itching</li><li>Redness and swelling</li><li>Dry, rough or peeling skin</li><li>Small bumps or blisters</li><li>Burning or stinging</li><li>Recurrent rashes after using certain products</li></ul><p>Common triggers include cosmetics, skincare products, hair dyes, metals, medicines, fragrances and occupational chemicals.</p><h3>Our Approach</h3><p>We begin with a detailed history and examination to understand where the rash started and what may have triggered it. When allergic contact dermatitis is suspected, patch testing may be advised. Treatment focuses on settling the inflammation, repairing the skin barrier and helping the patient identify and avoid the responsible trigger.</p></article>
+    </template>
+
+    <template id="treatment-urticaria">
+        <article><h2>Understanding Urticaria</h2><p>Urticaria, commonly called hives, is a skin reaction that produces raised, itchy swellings. Individual swellings may disappear within hours and reappear in a different area.</p><h3>How Does It Appear?</h3><p>Urticaria may present as:</p><ul><li>Raised pink, red or skin-coloured patches</li><li>Intense itching, burning or stinging</li><li>Swellings that change shape or location</li><li>Puffiness around the eyes or lips</li><li>Repeated episodes without an obvious trigger</li></ul><p>Hives lasting less than six weeks are considered acute. When they continue or repeatedly return beyond six weeks, they are classified as chronic urticaria.</p><h3>Our Approach</h3><p>The pattern, duration, associated symptoms, medicines and possible triggers are carefully reviewed. Investigations are selected only when clinically necessary. Treatment is planned according to the severity and frequency of symptoms, with the aim of achieving consistent control. Breathing difficulty or swelling of the tongue or throat requires immediate emergency care.</p></article>
+    </template>
+
+    <template id="treatment-eczema">
+        <article><h2>Understanding Eczema</h2><p>Eczema is a group of inflammatory skin conditions that weaken the protective skin barrier. It is often long-lasting, with periods when the skin improves and periods when symptoms become more active.</p><h3>How Does It Appear?</h3><p>Eczema may cause:</p><ul><li>Dry, rough or sensitive skin</li><li>Persistent itching</li><li>Red, inflamed or thickened patches</li><li>Scaling, cracking or oozing</li><li>Sleep disturbance caused by itching</li><li>Repeated flare-ups in the same areas</li></ul><p>Eczema can affect people of any age and may occur on the face, hands, body folds or other parts of the skin.</p><h3>Our Approach</h3><p>We identify the type and severity of eczema, possible triggers and any signs of infection. Management focuses on restoring the skin barrier, controlling inflammation and reducing itching. Patients also receive clear guidance regarding moisturisers, bathing, clothing and suitable skincare products to help prevent repeated flare-ups.</p></article>
+    </template>
+
+    <!-- FACILITIES SECTION -->
+    <section class="diagnostic-overview" id="facilities">
+        <p class="section-kicker">Advanced Diagnostic Facilities</p>
+        <h2>Clinical insight. Precise investigation.</h2>
+        <p class="section-lead">A structured diagnostic pathway supported by clinical expertise, specialised imaging and laboratory evaluation.</p>
+        <div class="diagnostic-list">
+            <article class="diagnostic-item">
+                <img src="assets/diagnostic-digital-dermoscopy.png" alt="Digital dermoscopy examination of the skin">
+                <span class="diagnostic-meta">01 / Clinical Imaging</span>
+                <h3>Digital Dermoscopy</h3>
+                <p>Magnified examination of skin lesions to support documentation, comparison and clinical decision-making.</p>
+            </article>
+            <article class="diagnostic-item">
+                <img src="assets/diagnostic-teledermatology.png" alt="Remote dermatology review using a tablet">
+                <span class="diagnostic-meta">02 / Remote Review</span>
+                <h3>Teledermatology</h3>
+                <p>Secure remote assessment for appropriate follow-up, preliminary review and access to specialist dermatological guidance.</p>
+            </article>
+            <article class="diagnostic-item">
+                <img src="assets/diagnostic-laboratory.png" alt="Laboratory testing through microscopy">
+                <span class="diagnostic-meta">03 / Laboratory Support</span>
+                <h3>Laboratory Testing</h3>
+                <p>Targeted testing selected according to the patient’s clinical findings to support an accurate and clinically relevant diagnosis.</p>
+            </article>
+            <article class="diagnostic-item">
+                <img src="assets/diagnostic-laser.png" alt="Clinical room used for laser therapy">
+                <span class="diagnostic-meta">04 / Procedural Care</span>
+                <h3>Laser Therapy</h3>
+                <p>Selected laser and light-based procedures planned only after clinical assessment and evaluation of treatment suitability.</p>
+            </article>
+        </div>
+        <p class="diagnostic-note">Every investigation is interpreted alongside the patient’s history and clinical examination—not as an isolated test result.</p>
+    </section>
+
+    <!-- CLINICAL EXPERIENCE AND CTA -->
+    <section class="experience-section" id="results">
+        <div class="experience-panel">
+            <p class="experience-kicker">Clinical Excellence</p>
+            <h2>Experience you can trust.</h2>
+            <p class="experience-intro">Evidence-based dermatology, precise diagnosis and patient-centred care.</p>
+            <div class="counter-grid" aria-label="Clinical experience statistics">
+                <div class="counter-item">
+                    <span class="counter-index">01</span>
+                    <strong class="counter-number" data-start="4875" data-target="5000" data-suffix="+">4875+</strong>
+                    <span class="counter-label">Patients treated</span>
+                </div>
+                <div class="counter-item">
+                    <span class="counter-index">02</span>
+                    <strong class="counter-number" data-start="10" data-target="15" data-suffix="+">10+</strong>
+                    <span class="counter-label">Years of experience</span>
+                </div>
+                <div class="counter-item">
+                    <span class="counter-index">03</span>
+                    <strong class="counter-number" data-start="91" data-target="98" data-suffix="%">91%</strong>
+                    <span class="counter-label">Patient satisfaction</span>
+                </div>
+                <div class="counter-item">
+                    <span class="counter-index">04</span>
+                    <strong class="counter-number" data-start="40" data-target="50" data-suffix="+">40+</strong>
+                    <span class="counter-label">Treatment options</span>
+                </div>
+            </div>
+        </div>
+        <div class="experience-cta">
+            <div>
+                <h3>Ready to Transform Your Skin?</h3>
+                <p>Schedule a personalised consultation with our dermatology team and discover the right treatment plan for you.</p>
+            </div>
+            <a class="experience-button" href="#contact">Book Your Consultation Today</a>
+        </div>
+    </section>
+
+    <!-- LOCATIONS -->
+    <section class="locations" id="contact">
+        <div class="contact-panel">
+            <h2>Contact Us</h2>
+            <form class="contact-form" id="contact-form">
+                <div class="contact-field">
+                    <label for="contact-first-name">First Name</label>
+                    <input id="contact-first-name" name="firstName" type="text" autocomplete="given-name">
+                </div>
+                <div class="contact-field">
+                    <label for="contact-last-name">Last Name</label>
+                    <input id="contact-last-name" name="lastName" type="text" autocomplete="family-name">
+                </div>
+                <div class="contact-field full">
+                    <label for="contact-email">Email *</label>
+                    <input id="contact-email" name="email" type="email" autocomplete="email" required>
+                </div>
+                <div class="contact-field full">
+                    <label for="contact-message">Write a message</label>
+                    <textarea id="contact-message" name="message"></textarea>
+                </div>
+                <button class="contact-submit" type="submit">Submit</button>
+                <p class="contact-status" id="contact-status" aria-live="polite"></p>
+            </form>
+        </div>
+        <div class="section-header">
+            <h2>Visit Us Today</h2>
+            <p>Two convenient locations across Chennai to serve you better</p>
+        </div>
+        <div class="locations-grid">
+            <div class="location-card">
+                <div class="location-icon"><i class="fas fa-map-pin"></i></div>
+                <h3>Kilpauk Branch</h3>
+                <div class="location-details">
+                    <p><strong>Chennai Skin Foundation</strong></p>
+                    <p>Kilpauk, Chennai</p>
+                    <p>Tamil Nadu, India</p>
+                </div>
+                <a href="tel:+919381122225" class="location-phone">
+                    <i class="fas fa-phone"></i> +91-93811 22225
+                </a>
+            </div>
+            <div class="location-card">
+                <div class="location-icon"><i class="fas fa-map-pin"></i></div>
+                <h3>R.A. Puram Branch</h3>
+                <div class="location-details">
+                    <p><strong>Chennai Skin Foundation</strong></p>
+                    <p>R.A. Puram, Chennai</p>
+                    <p>Tamil Nadu, India</p>
+                </div>
+                <a href="tel:+919381122225" class="location-phone">
+                    <i class="fas fa-phone"></i> +91-93811 22225
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h4>About Us</h4>
+                    <p>Chennai Skin Foundation & Yesudian Research Institute - India's premier dermatology center providing international-standard care at affordable prices.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="treatments.html">Treatments</a>
+                    <a href="about-foundation.html">About Us</a>
+                    <a href="#doctor">Our Doctor</a>
+                    <a href="#contact">Contact</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect With Us</h4>
+                    <div class="social-links">
+                        <a href="https://www.youtube.com/channel/UCZ_CtHLdhbnVEgitAl_F9wA" target="_blank"><i class="fab fa-youtube"></i></a>
+                        <a href="https://www.instagram.com/chennaiskinfoundation/" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.facebook.com/ChennaiSkinFoundation" target="_blank"><i class="fab fa-facebook"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Chennai Skin Foundation & Yesudian Research Institute. All Rights Reserved. | Powered by Advanced Web Design</p>
+                <p style="margin-top: 1rem; font-size: 0.85rem;">Medical Disclaimer: The information provided is for educational purposes. Always consult with a qualified healthcare professional before undergoing any treatment.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="whatsapp-booking.js"></script>
+    <script>
+        // Smooth scrolling functions
+        function scrollToContact() {
+            window.openWhatsAppBooking();
+        }
+
+        function scrollToTreatments() {
+            document.getElementById('treatments').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // About Us dropdown
+        const aboutDropdown = document.querySelector('.nav-dropdown');
+        const aboutToggle = document.querySelector('.nav-dropdown-toggle');
+        const aboutSections = document.querySelectorAll('.about-detail');
+        const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
+        const primaryNavigation = document.getElementById('primary-navigation');
+
+        function closeMobileMenu() {
+            if (!mobileMenuToggle || !primaryNavigation) return;
+            primaryNavigation.classList.remove('is-mobile-open');
+            mobileMenuToggle.classList.remove('is-open');
+            mobileMenuToggle.setAttribute('aria-expanded', 'false');
+            mobileMenuToggle.setAttribute('aria-label', 'Open navigation menu');
+        }
+
+        if (mobileMenuToggle && primaryNavigation) {
+            mobileMenuToggle.addEventListener('click', function(event) {
+                event.stopPropagation();
+                const isOpen = primaryNavigation.classList.toggle('is-mobile-open');
+                mobileMenuToggle.classList.toggle('is-open', isOpen);
+                mobileMenuToggle.setAttribute('aria-expanded', String(isOpen));
+                mobileMenuToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+            });
+
+            primaryNavigation.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', closeMobileMenu);
+            });
+
+            document.addEventListener('click', function(event) {
+                if (!primaryNavigation.contains(event.target) && !mobileMenuToggle.contains(event.target)) {
+                    closeMobileMenu();
+                }
+            });
+
+            document.addEventListener('keydown', function(event) {
+                if (event.key === 'Escape') closeMobileMenu();
+            });
+
+            window.addEventListener('resize', function() {
+                if (window.innerWidth > 900) closeMobileMenu();
+            });
+        }
+
+        function showAboutSection(targetId) {
+            aboutSections.forEach(section => {
+                section.classList.toggle('is-active', section.id === targetId);
+            });
+
+            const target = document.getElementById(targetId);
+            if (target) {
+                history.pushState(null, '', '#' + targetId);
+                requestAnimationFrame(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+            }
+        }
+
+        function hideAboutSections() {
+            aboutSections.forEach(section => section.classList.remove('is-active'));
+        }
+
+        if (aboutDropdown && aboutToggle) {
+            aboutToggle.addEventListener('click', function(event) {
+                event.stopPropagation();
+                const isOpen = aboutDropdown.classList.toggle('is-open');
+                aboutToggle.setAttribute('aria-expanded', String(isOpen));
+            });
+
+            aboutDropdown.querySelectorAll('.nav-submenu a').forEach(link => {
+                link.addEventListener('click', function() {
+                    aboutDropdown.classList.remove('is-open');
+                    aboutToggle.setAttribute('aria-expanded', 'false');
+                });
+            });
+
+            document.addEventListener('click', function(event) {
+                if (!aboutDropdown.contains(event.target)) {
+                    aboutDropdown.classList.remove('is-open');
+                    aboutToggle.setAttribute('aria-expanded', 'false');
+                }
+            });
+        }
+
+        document.querySelectorAll('a[href="#home"]').forEach(link => {
+            link.addEventListener('click', hideAboutSections);
+        });
+
+        document.querySelectorAll('footer a[href="#about-foundation"], footer a[href="#about-doctor"]').forEach(link => {
+            link.addEventListener('click', function(event) {
+                event.preventDefault();
+                showAboutSection(this.getAttribute('href').slice(1));
+            });
+        });
+
+        if (location.hash === '#about-foundation' || location.hash === '#about-doctor') {
+            const initialAboutId = location.hash.slice(1);
+            aboutSections.forEach(section => {
+                section.classList.toggle('is-active', section.id === initialAboutId);
+            });
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.1)';
+                navbar.style.padding = '0.8rem 0';
+            } else {
+                navbar.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.08)';
+                navbar.style.padding = '1rem 0';
+            }
+        });
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.6s ease-out';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observe treatment cards
+        document.querySelectorAll('.treatment-card').forEach(card => {
+            observer.observe(card);
+        });
+
+        // Treatment information popup
+        const treatmentModal = document.getElementById('treatment-modal');
+        const treatmentModalContent = treatmentModal.querySelector('.treatment-modal-content');
+        const treatmentClose = treatmentModal.querySelector('.treatment-close');
+        let treatmentTrigger = null;
+
+        function closeTreatmentModal() {
+            treatmentModal.classList.remove('is-open');
+            document.body.classList.remove('modal-open');
+            treatmentModalContent.replaceChildren();
+            if (treatmentTrigger) treatmentTrigger.focus();
+        }
+
+        document.querySelectorAll('.learn-more[data-treatment]').forEach(link => {
+            link.addEventListener('click', function(event) {
+                event.preventDefault();
+                const template = document.getElementById('treatment-' + this.dataset.treatment);
+                if (!template) return;
+                treatmentTrigger = this;
+                treatmentModalContent.replaceChildren(template.content.cloneNode(true));
+                const modalTitle = treatmentModalContent.querySelector('h2');
+                if (modalTitle) modalTitle.id = 'treatment-modal-title';
+                treatmentModal.classList.add('is-open');
+                document.body.classList.add('modal-open');
+                treatmentClose.focus();
+            });
+        });
+
+        treatmentClose.addEventListener('click', closeTreatmentModal);
+        treatmentModal.addEventListener('click', function(event) {
+            if (event.target === treatmentModal) closeTreatmentModal();
+        });
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape' && treatmentModal.classList.contains('is-open')) {
+                closeTreatmentModal();
+            }
+        });
+
+        // Button ripple effect
+        document.querySelectorAll('.book-btn, .btn-primary, .btn-secondary').forEach(button => {
+            button.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                ripple.style.position = 'absolute';
+                ripple.style.background = 'rgba(255, 255, 255, 0.5)';
+                ripple.style.borderRadius = '50%';
+                ripple.style.pointerEvents = 'none';
+                ripple.style.animation = 'ripple 0.6s ease-out';
+                
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+                
+                this.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+
+        document.querySelectorAll('.visual-hotspot').forEach(hotspot => {
+            hotspot.addEventListener('click', function() {
+                this.classList.remove('is-pulsing');
+                void this.offsetWidth;
+                this.classList.add('is-pulsing');
+                setTimeout(() => this.classList.remove('is-pulsing'), 450);
+            });
+        });
+
+        // Prepare the completed contact enquiry in the visitor's email app.
+        const contactForm = document.getElementById('contact-form');
+        const contactStatus = document.getElementById('contact-status');
+        contactForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+            const data = new FormData(contactForm);
+            const firstName = String(data.get('firstName') || '').trim();
+            const lastName = String(data.get('lastName') || '').trim();
+            const email = String(data.get('email') || '').trim();
+            const message = String(data.get('message') || '').trim();
+            const fullName = [firstName, lastName].filter(Boolean).join(' ') || 'Website visitor';
+            const subject = `Website enquiry from ${fullName}`;
+            const body = [
+                `Name: ${fullName}`,
+                `Email: ${email}`,
+                '',
+                'Message:',
+                message || 'No message was entered.'
+            ].join('\n');
+            contactStatus.textContent = 'Opening your email application…';
+            window.location.href = `mailto:drsms1970@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        });
+
+        // Smooth, measured counters that begin near their final values.
+        const experienceSection = document.querySelector('.experience-section');
+        const counters = document.querySelectorAll('.counter-number');
+        let countersHaveRun = false;
+
+        function setCounterValue(counter, value) {
+            counter.textContent = Math.round(value) + counter.dataset.suffix;
+        }
+
+        function runExperienceCounters() {
+            if (countersHaveRun) return;
+            countersHaveRun = true;
+
+            counters.forEach((counter, index) => {
+                const start = Number(counter.dataset.start);
+                const target = Number(counter.dataset.target);
+                const duration = 3000 + index * 180;
+                const delay = index * 160;
+
+                setTimeout(() => {
+                    const startedAt = performance.now();
+                    counter.classList.add('is-counting');
+
+                    function tick(now) {
+                        const progress = Math.min((now - startedAt) / duration, 1);
+                        const eased = progress * progress * (3 - 2 * progress);
+                        setCounterValue(counter, start + (target - start) * eased);
+
+                        if (progress < 1) {
+                            requestAnimationFrame(tick);
+                        } else {
+                            setCounterValue(counter, target);
+                            counter.classList.remove('is-counting');
+                            counter.classList.add('is-settled');
+                        }
+                    }
+
+                    requestAnimationFrame(tick);
+                }, delay);
+            });
+        }
+
+        if (experienceSection) {
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                counters.forEach(counter => setCounterValue(counter, Number(counter.dataset.target)));
+            } else {
+                const counterObserver = new IntersectionObserver(entries => {
+                    if (entries.some(entry => entry.isIntersecting)) {
+                        runExperienceCounters();
+                        counterObserver.disconnect();
+                    }
+                }, { threshold: 0.3 });
+                counterObserver.observe(experienceSection);
+            }
+        }
+
+        // Add ripple animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

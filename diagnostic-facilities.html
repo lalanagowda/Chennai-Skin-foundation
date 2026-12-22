@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Diagnostic Facilities | Chennai Skin Foundation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <style>
+        :root{--pink:#e91e63;--pink-dark:#c2185b;--navy:#111432;--ink:#5f626d;--line:#e5e4e7}
+        *{box-sizing:border-box;margin:0;padding:0}
+        body,button,input,textarea,select{font-family:'Poppins',sans-serif}
+        body{background:#faf9f7;color:var(--navy)}
+        .topbar{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:clamp(1.2rem,3vw,3rem);padding:1rem clamp(1.25rem,4vw,4rem);background:#fff;border-bottom:4px solid var(--pink);box-shadow:0 2px 14px rgba(0,0,0,.08)}
+        .page-title{font-size:clamp(1.2rem,2vw,1.8rem);font-weight:700;line-height:1.15;color:var(--navy)}
+        .home-link{color:var(--navy);text-decoration:none;font-weight:600;transition:.25s}
+        .home-link:hover{color:var(--pink);transform:translateY(-2px)}
+        .book-btn{padding:.9rem 1.7rem;border-radius:9px;background:linear-gradient(135deg,var(--pink),var(--pink-dark));color:#fff;text-decoration:none;font-weight:600;white-space:nowrap;transition:.25s;box-shadow:0 5px 18px rgba(233,30,99,.22)}
+        .book-btn:hover{transform:translateY(-3px);box-shadow:0 11px 24px rgba(233,30,99,.3)}
+        .diagnostic-content{max-width:1500px;margin:auto;padding:clamp(3.5rem,7vw,7rem) clamp(1.25rem,5vw,5rem)}
+        .intro{max-width:1050px;margin-bottom:3.5rem}
+        .eyebrow{color:var(--pink);font-size:.9rem;font-weight:700;letter-spacing:.25em;text-transform:uppercase}
+        .intro h1{margin:.8rem 0 1rem;font-size:clamp(2.5rem,5vw,5rem);line-height:1.06;letter-spacing:-.035em}
+        .intro p{max-width:850px;color:var(--ink);font-size:clamp(1rem,1.5vw,1.2rem);line-height:1.75}
+        .service-list{border-top:1px solid var(--line)}
+        .service{display:grid;grid-template-columns:90px minmax(220px,.8fr) 1.5fr;gap:clamp(1.2rem,4vw,4rem);align-items:start;padding:clamp(2.2rem,4vw,4rem) 0;border-bottom:1px solid var(--line);transition:background .3s ease,padding .3s ease}
+        .service:hover{padding-left:1.2rem;padding-right:1.2rem;background:#fff}
+        .service-number{color:var(--pink);font-size:.85rem;font-weight:700;letter-spacing:.14em}
+        .service h2{font-size:clamp(1.55rem,2.5vw,2.4rem);line-height:1.2}
+        .service p{max-width:720px;color:var(--ink);font-size:1rem;line-height:1.8}
+        .closing-note{margin-top:3.5rem;padding:1.7rem 2rem;border-left:6px solid var(--pink);border-radius:6px;background:var(--navy);color:#fff;line-height:1.7}
+        @media(max-width:750px){.topbar{grid-template-columns:1fr auto;gap:.75rem;padding:.75rem 1rem}.page-title{font-size:1rem}.home-link{display:none}.book-btn{font-size:.75rem;padding:.7rem .9rem}.service{grid-template-columns:48px 1fr}.service p{grid-column:2}.service:hover{padding-left:0;padding-right:0;background:transparent}}
+    </style>
+    <link rel="stylesheet" href="whatsapp-icon.css">
+    <link rel="stylesheet" href="mobile-responsive.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="page-title">Advanced Diagnostic Facilities</div>
+        <a class="home-link" href="index.html#home">Home</a>
+        <a class="book-btn" href="https://wa.me/919381122225?text=Hi!%20%F0%9F%91%8B%20Welcome%20to%20Chennai%20Skin%20Foundation.%0AThank%20you%20for%20contacting%20us.%20How%20can%20we%20help%20you%20today%3F%20Please%20select%20an%20option%3A%0A1%EF%B8%8F%E2%83%A3%20Skin%20Treatments%0A2%EF%B8%8F%E2%83%A3%20Hair%20Treatments%0A3%EF%B8%8F%E2%83%A3%20Acne%20%26%20Acne-Scar%20Treatment%0A4%EF%B8%8F%E2%83%A3%20Allergy%2C%20Urticaria%20%26%20Eczema%20Care%0A5%EF%B8%8F%E2%83%A3%20Book%20an%20Appointment%0A6%EF%B8%8F%E2%83%A3%20Treatment%20Cost%20%26%20Availability%0A7%EF%B8%8F%E2%83%A3%20Clinic%20Location%20%26%20Timings%0A8%EF%B8%8F%E2%83%A3%20Other%20Enquiries%0APlease%20reply%20with%20the%20option%20number%20or%20briefly%20describe%20your%20concern.%20Our%20team%20will%20assist%20you%20shortly.%0A%0APhone%3A%209381122225">Book Appointment</a>
+    </header>
+    <main class="diagnostic-content">
+        <section class="intro">
+            <p class="eyebrow">Advanced Diagnostic Facilities</p>
+            <h1>Precise diagnosis.<br>Meticulous reporting.</h1>
+            <p>Highly standardised diagnostic services support accurate clinical decisions for skin, hair and nail conditions. Every investigation is selected carefully and interpreted in the context of the patient’s history and examination.</p>
+        </section>
+        <section class="service-list" aria-label="Specialised diagnostic services">
+            <article class="service"><span class="service-number">01</span><h2>Pat’s Derm Path</h2><p>A modern, state-of-the-art dermatopathology laboratory equipped to support immunopathology, immunohistochemistry and dermatological research.</p></article>
+            <article class="service"><span class="service-number">02</span><h2>Dermatomycology</h2><p>A dedicated mycology laboratory for identifying and isolating fungi with high sensitivity and specificity.</p></article>
+            <article class="service"><span class="service-number">03</span><h2>Cytology</h2><p>Cytological evaluation to support the identification of bacterial, mycobacterial and viral infections.</p></article>
+            <article class="service"><span class="service-number">04</span><h2>Patch Testing</h2><p>A standard battery of allergens, together with customised preparations, to accurately evaluate suspected contact allergy.</p></article>
+            <article class="service"><span class="service-number">05</span><h2>Allergy Tests</h2><p>Food-allergy and inhalant-allergy assessment selected and interpreted according to the patient’s symptoms and clinical history.</p></article>
+        </section>
+        <p class="closing-note">Diagnostic results are interpreted alongside the patient’s clinical findings—not as isolated test results—so that treatment planning remains accurate, appropriate and evidence-based.</p>
+    </main>
+<script src="whatsapp-booking.js"></script>
+</body>
+</html>
